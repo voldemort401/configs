@@ -7,3 +7,4 @@ pavucontrol
 wofi
 waybar
 starship
+fastfetch
