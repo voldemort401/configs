@@ -6,3 +6,4 @@ grim
 pavucontrol
 wofi
 waybar
+starship
