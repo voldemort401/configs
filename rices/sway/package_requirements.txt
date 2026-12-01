@@ -1,0 +1,8 @@
+fish
+sway
+autotiling
+eza
+grim
+pavucontrol
+wofi
+waybar

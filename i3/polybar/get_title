@@ -1,1 +1,0 @@
-playerctl metadata | grep title | cut -c31- | sed 's/^ *//'
