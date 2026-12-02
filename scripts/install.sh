@@ -5,7 +5,7 @@ CURRENT_WRKING_DIR=$(pwd)
 sudo pacman -S gum fzf
 if [[ -d $CONFIG_DIR ]]; then
   echo "ERROR ${CONFIG_DIR} already exists please remove it"
-  return 1
+  exit 1
 fi
 
 mkdir "$CONFIG_DIR"
@@ -53,7 +53,7 @@ if [[ $FIREFOX_INSTALL_CSS == "Yes" ]]; then
   FIREFOX_PROFILE_PATH=$(gum input)
   if [[ ! -d $FIREFOX_PROFILE_PATH ]]; then 
     echo "Profile path does not exist"
-    return 2
+    exit 2
   fi
   mv "$CONFIG_DIR/firefox/parfait/user.js" "$FIREFOX_PROFILE_PATH"
   mv "$CONFIG_DIR/firefox/parfait/*" "$FIREFOX_PROFILE_PATH/chrome/"

@@ -2,7 +2,7 @@
 CONFIG_DIR=$HOME/.dotfiles
 if [[ ! -d $CONFIG_DIR ]]; then
   printf "$CONFIG_DIR doesn't exist are you sure you ran the install.sh script?"
-  return 1
+  exit 1
 fi
 
 RICE_SELECTION=$(ls "$CONFIG_DIR/rices/" | fzf --promt="Select the rice to use: ")
