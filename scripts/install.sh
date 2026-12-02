@@ -8,6 +8,11 @@ if [[ -d $CONFIG_DIR ]]; then
   exit 1
 fi
 
+if [[ ! -d "$CURRENT_WRKING_DIR/.git" ]]; then
+  git clone https://github.com/voldemort401/configs.git 
+  CURRENT_WRKING_DIR="$CURRENT_WRKING_DIR/configs"
+fi
+
 mkdir "$CONFIG_DIR"
 mkdir "$CONFIG_DIR/backups"
 
