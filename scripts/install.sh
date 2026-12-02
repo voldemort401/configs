@@ -24,12 +24,17 @@ cp -r "$CURRENT_WRKING_DIR/firefox/" "$CONFIG_DIR"
 gum log "Do you want to backup your current configs? IT IS HIGHLY RECOMMENDED TO BACKUP EVEN IF YOU DONT THINK YOU NEED IT" 
 CHOICE=$(gum choose "Yes" "No")
 
-if [[ $CHOICE == "Yes" ]]; then
+if [[ -z "$CHOICE" ]]; then
+    exit 12  
+elif [[ $CHOICE == "Yes" ]]; then
   gum log "Backup will be done to $CONFIG_DIR/backups/"
 fi
 
 
 RICE_SELECTION=$(ls "$CONFIG_DIR/rices/" | fzf --prompt="Select the rice to install: ")
+if [[ -z "$RICE_SELECTION" ]]; then
+    exit 12
+fi 
 cat "$CONFIG_DIR/rices/$RICE_SELECTION/package_requirements.txt" | yay -Syu -
 
 if [[ $CURRENT_SHELL != "/usr/bin/fish" ]]; then
@@ -42,9 +47,9 @@ fi
 
 mapfile -t CONFIGS < <( ls "$CONFIG_DIR/rices/$RICE_SELECTION/configs/")
 for i in "${CONFIGS[@]}"; do
-  if [[ $CHOICE == Yes ]]; then 
+  if [[ $CHOICE == "Yes" ]]; then 
     cp -r "$HOME/.config/${i}" "$CONFIG_DIR/backups/"
-  fi 
+  fi
   rm -rf "$HOME/.config/${i}"
   ln -s "$CONFIG_DIR/rices/$RICE_SELECTION/configs/${i}" "$HOME/.config/${i}"
 done
@@ -61,7 +66,8 @@ if [[ $FIREFOX_INSTALL_CSS == "Yes" ]]; then
     exit 2
   fi
   mv "$CONFIG_DIR/firefox/parfait/user.js" "$FIREFOX_PROFILE_PATH"
-  mv "$CONFIG_DIR/firefox/parfait/*" "$FIREFOX_PROFILE_PATH/chrome/"
+  mkdir -p "$FIREFOX_PROFILE_PATH/chrome/"
+  mv "$CONFIG_DIR/firefox/parfait/"* "$FIREFOX_PROFILE_PATH/chrome/"
   gum log "Firefox theme installed"
 fi
 
