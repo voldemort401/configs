@@ -9,16 +9,12 @@ if [[ -d $CONFIG_DIR ]]; then
 fi
 
 mkdir "$CONFIG_DIR"
-mkdir "$CONFIG_DIR/scripts"
 mkdir "$CONFIG_DIR/backups"
-mkdir "$CONFIG_DIR/rices"
-mkdir "$CONFIG_DIR/shell"
-mkdir "$CONFIG_DIR/firefox/"
 
-mv "$CURRENT_WRKING_DIR/rices/*" "$CONFIG_DIR/rices/"
-mv "$CURRENT_WRKING_DIR/shell/*" "$CONFIG_DIR/shell/"
-mv "$CURRENT_WRKING_DIR/scripts/*" "$CONFIG_DIR/scripts/"
-mv "$CURRENT_WRKING_DIR/firefox/*" "$CONFIG_DIR/firefox/"
+cp -r "$CURRENT_WRKING_DIR/rices/" "$CONFIG_DIR"
+cp -r "$CURRENT_WRKING_DIR/shell/" "$CONFIG_DIR"
+cp -r "$CURRENT_WRKING_DIR/scripts/" "$CONFIG_DIR"
+cp -r "$CURRENT_WRKING_DIR/firefox/" "$CONFIG_DIR"
 
 gum log "Do you want to backup your current configs? IT IS HIGHLY RECOMMENDED TO BACKUP EVEN IF YOU DONT THINK YOU NEED IT" 
 CHOICE=$(gum choose "Yes" "No")
@@ -29,11 +25,11 @@ fi
 
 
 RICE_SELECTION=$(ls "$CONFIG_DIR/rices/" | fzf --prompt="Select the rice to install: ")
-cat "$CONFIG_DIR/rices/$RICE_SELECTION/packages.txt" | yay -Syu -
+cat "$CONFIG_DIR/rices/$RICE_SELECTION/package_requirements.txt" | yay -Syu -
 
 if [[ $CURRENT_SHELL != "/usr/bin/fish" ]]; then
   gum log "Current shell is not fish do you want to change your current shell to fish??"
-  CHANGE_SHELL_CHOICE=$(gum choice "Yes" "No")
+  CHANGE_SHELL_CHOICE=$(gum choose "Yes" "No")
   if [[ $CHANGE_SHELL_CHOICE == "Yes" ]]; then 
     chsh -s /usr/bin/fish
   fi
@@ -62,9 +58,6 @@ if [[ $FIREFOX_INSTALL_CSS == "Yes" ]]; then
   mv "$CONFIG_DIR/firefox/parfait/user.js" "$FIREFOX_PROFILE_PATH"
   mv "$CONFIG_DIR/firefox/parfait/*" "$FIREFOX_PROFILE_PATH/chrome/"
   gum log "Firefox theme installed"
-  gum log "Dotfiles installed successfully"
-  return 0
 fi
 
 gum log "Dotfiles installed successfully"
-return 0
