@@ -4,6 +4,7 @@ These are all my rices dotfiles.
 
 ## Installing the firefox theme 
 Type `about:profiles` in the search bar 
+
 ![image](https://github.com/voldemort401/configs/blob/main/assets/about_profiles.png)
 
 Find the profile you are using in the page and keep note of the root directory that's what 
