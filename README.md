@@ -4,12 +4,12 @@ These are all my rices dotfiles.
 
 ## Installing the firefox theme 
 Type `about:profiles` in the search bar 
-![](assets/about_profile.png)
+![](https://github.com/voldemort401/configs/blob/main/assets/about_profiles.png)
 
 Find the profile you are using in the page and keep note of the root directory that's what 
 you enter into the script when it asks you for the profile path 
 
-![](assets/about_profile_page.png)
+![](https://github.com/voldemort401/configs/blob/main/assets/about_profiles_page.png)
 
 Also go into `about:config` page and set these 2 preferences to true
 
