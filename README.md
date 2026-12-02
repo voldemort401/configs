@@ -1,13 +1,21 @@
-## i3 
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5d3103fa-7c63-4cc1-8e34-7d94bcdebd5c" />
+## Configs
 
-## Requirements
-- [Fastfetch](https://github.com/fastfetch-cli/fastfetch)
-- [btop](https://github.com/aristocratos/btop)
-- [i3](https://github.com/i3/i3)/[niri](https://github.com/niri-wm/niri)
-- [kitty](https://github.com/kovidgoyal/kitty)
-- [picom](https://github.com/yshui/picom)
-- [rofi](https://github.com/davatorium/rofi)
-- [starship](https://starship.rs/)
+These are all my rices dotfiles.
 
+## Installing the firefox theme 
+Type `about:profiles` in the search bar 
+![](assets/about_profile.png)
+
+Find the profile you are using in the page and keep note of the root directory that's what 
+you enter into the script when it asks you for the profile path 
+
+![](assets/about_profile_page.png)
+
+Also go into `about:config` page and set these 2 preferences to true
+
+- `toolkit.legacyUserProfileCustomizations.stylesheets` 
+- `svg.context-properties.content.enabled`
+
+## Index 
+- [sway](https://github.com/voldemort401/configs/blob/main/rices/sway/README.md)
 
