@@ -20,3 +20,6 @@ Also go into `about:config` page and set these 2 preferences to true
 ## Index 
 - [sway](https://github.com/voldemort401/configs/blob/main/rices/sway/README.md)
 
+## Installation 
+
+`curl -fsSL https://raw.githubusercontent.com/voldemort401/configs/refs/heads/main/scripts/install.sh | bash`
